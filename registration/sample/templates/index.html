@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>demo program</title>
+    </head>
+    <body>
+        <form method = "POST">
+             {% csrf_token %}
+            <center>
+
+            <input type = "text" name = "name" placeholder ="Name"></br>
+            <input type = "email" email = "email" placeholder = "Email"></br>
+            <input type = "password" password = "password" placeholder = "Password"></br>
+            <input type = "password" password = "confirm_password" placeholder = "Confirm Password">
+            <button type = "submit">Submit</button>
+            </center>
+
+
+        </form>
+        <a href="/">Back to home</a>
+    </body>
+
+</html>

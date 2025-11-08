@@ -1,0 +1,75 @@
+body {
+  margin-top: 0;
+  padding: 20px 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #00b4db, #0083b0);
+  min-width: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.register-form {
+  margin-top: 0;
+  bottom: 100px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 380px;
+  height: 550px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.register-form h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+.register-form label {
+  display: block;
+  margin: 5px 0 5px;
+  color: #444;
+}
+.register-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  outline: none;
+}
+.register-form input:focus {
+  border-color: #ff5e62;
+  box-shadow: 0 0 5px rgba(255, 94, 98, 0.5);
+}
+.register-form button {
+  width: 100%;
+  padding: 10px;
+  background: red;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.register-form button:hover {
+  background: blue;
+}
+.register-form h3 {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 15px;
+}
+.register-form a {
+  color: #0083b0;
+  text-decoration: none;
+}
+.register-form a:hover {
+  text-decoration: underline;
+}
+.success {
+  color: green;
+}
+.error {
+  color: red;
+}

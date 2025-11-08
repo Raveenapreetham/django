@@ -1,0 +1,41 @@
+{% extends 'all.html' %} {% load static %} {% block content %}
+<div class="product-container">
+  <!-- Product 1 -->
+  <div class="product-card">
+    <img
+      src=""
+      alt=""
+    />
+    <h3></h3>
+    <h4>Price: ₹80,999</h4>
+    <p>Storage: 256 GB | 12 GB RAM</p>
+    <p>Color: Titanium Black | Battery: 5000mAh</p>
+    <div class="button-row">
+      <form method="POST" action="/addcart/">
+        {% csrf_token %}
+        <input type="hidden" name="category" value="mobile" />
+        <input type="hidden" name="name" value="Samsung Galaxy S24 Ultra 5G" />
+        <input type="hidden" name="price" value="80999" />
+        <input
+          type="hidden"
+          name="image"
+          value="
+        />
+        <button type="submit"><i class="bx bxs-cart"></i> Add to Cart</button>
+      </form>
+      <form method="POST" action="/buynow/">
+        {% csrf_token %}
+        <input type="hidden" name="category" value="bags" />
+        <input type="hidden" name="quantity" value="1" />
+        <input type="hidden" name="name" value="Samsung Galaxy S24 Ultra 5G" />
+        <input type="hidden" name="price" value="80999" />
+        <input
+          type="hidden"
+          name="image"
+          value="
+        />
+        <button type="submit"><i class="bx bxs-bolt"></i> Buy Now</button>
+      </form>
+    </div>
+  </div>
+  

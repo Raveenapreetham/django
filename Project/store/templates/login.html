@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TrendHeavan</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}" />
+  </head>
+  <body>
+    <form method="POST" class="login-form">
+      {% csrf_token %}
+      <h2 style="text-align: center">Login</h2>
+      <label>Name:</label>
+      <input type="text" id="username" name="username" required />
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required />
+      <center style="padding-bottom: 10px">
+        {% if messages %}
+        <div>
+          {% for message in messages %}
+          <div class="{{message.tags}}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </center>
+      <button type="submit">Login</button>
+      <h3>Create New Account ? <a href="/register/"> Sign-Up</a></h3>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+{% extends 'all.html' %} {% load static %} {% block content %}
+<div class="fead">
+  <h3>Total: ₹ <span id="cart-total">0</span></h3>
+</div>
+
+<div class="cart-container">
+  {% if cart_items %} {% for item in cart_items %}
+  <div class="cart-item">
+    <img src="{{ item.product_image }}" alt="Image" class="cart-img" />
+    <h3 class="cart-name">{{ item.product_name }}</h3>
+
+    <!-- Item Price -->
+    <p class="cart-price">
+      ₹
+      <span class="item-total"
+        >{{ item.product_price|floatformat:2|add:""|floatformat:2 }}</span
+      >
+    </p>
+
+    <!-- Quantity Selector -->
+    <div class="quantity-control">
+      <button
+        class="quantity-btn minus"
+        onclick="changeQuantity(this, -1, {{ item.id }})"
+      >
+        -
+      </button>
+      <input
+        type="number"
+        class="quantity-input"
+        value="{{ item.quantity }}"
+        min="1"
+        max="15"
+        data-price="{{ item.product_price }}"
+      />
+      <button
+        class="quantity-btn plus"
+        onclick="changeQuantity(this, 1, {{ item.id }})"
+      >
+        +
+      </button>
+    </div>
+
+    <!-- Actions -->
+    <div class="cart-actions">
+      <!-- Remove Button -->
+      <form method="POST" action="{% url 'Remove_cart' item.id %}">
+        {% csrf_token %}
+        <button type="submit" class="remove-btn">
+          <i class="bx bxs-trash"></i> Remove
+        </button>
+      </form>
+
+      <!-- Buy Now Button -->
+      <form method="POST" action="/buynow/">
+        {% csrf_token %}
+        <input
+          type="hidden"
+          name="category"
+          value="{{ item.product_category }}"
+        />
+        <input type="hidden" name="name" value="{{ item.product_name }}" />
+        <input type="hidden" name="price" value="{{ item.product_price }}" />
+        <input type="hidden" name="image" value="{{ item.product_image }}" />
+        <input
+          type="hidden"
+          name="quantity"
+          value="{{ item.quantity }}"
+          class="buy-now-quantity"
+        />
+        <button type="submit" class="buy-btn">
+          <i class="bx bxs-bolt"></i> Buy Now
+        </button>
+      </form>
+    </div>
+  </div>
+  {% endfor %} {% else %}
+  <div class="empty-cart">
+    <h3>Your cart is empty.</h3>
+    <img src="{% static 'images/shopping3.jpeg' %}" alt="Empty Cart" />
+    <br />
+    <a href="/home/">
+      <button class="continue-btn">Continue Shopping</button>
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+<style>
+  .quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 2rem;
+  }
+  .quantity-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quantity-btn:hover {
+    background: blue;
+    color: white;
+  }
+  .quantity-input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 0.25rem;
+    border-radius: 4px;
+  }
+</style>
+
+<script>
+  function changeQuantity(btn, change, itemId) {
+    const container = btn.closest(".quantity-control");
+    const input = container.querySelector(".quantity-input");
+    const cartItem = btn.closest(".cart-item");
+    const priceElement = cartItem.querySelector(".item-total");
+    const buyNowInput = cartItem.querySelector(".buy-now-quantity");
+
+    let newValue = parseInt(input.value) + change;
+
+    // Validate limits
+    if (newValue < parseInt(input.min)) newValue = parseInt(input.min);
+    if (newValue > parseInt(input.max)) newValue = parseInt(input.max);
+
+    input.value = newValue;
+    if (buyNowInput) buyNowInput.value = newValue;
+
+    // Update item price
+    const unitPrice = parseFloat(input.dataset.price);
+    const totalPrice = unitPrice * newValue;
+    priceElement.textContent = totalPrice.toLocaleString("en-IN", {
+      maximumFractionDigits: 2,
+    });
+
+    updateCartTotal();
+
+    // Send quantity to backend via AJAX
+    fetch(`/cart/update_quantity/${itemId}/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": "{{ csrf_token }}",
+      },
+      body: JSON.stringify({ quantity: newValue }),
+    })
+      .then((res) => res.json())
+      .then((data) => console.log("Quantity updated:", data))
+      .catch((err) => console.error(err));
+  }
+
+  function updateCartTotal() {
+    const itemTotals = document.querySelectorAll(".item-total");
+    let total = 0;
+    itemTotals.forEach((item) => {
+      total += parseFloat(item.textContent.replace(/,/g, ""));
+    });
+    document.getElementById("cart-total").textContent = total.toLocaleString(
+      "en-IN",
+      { maximumFractionDigits: 2 }
+    );
+  }
+
+  // Remove button animation
+  document.querySelectorAll(".remove-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const item = this.closest(".cart-item");
+      item.style.opacity = "0";
+      setTimeout(() => {
+        item.remove();
+        updateCartTotal();
+      }, 300);
+    });
+  });
+
+  // Initialize total on page load
+  updateCartTotal();
+</script>
+
+{% endblock %}

@@ -1,0 +1,34 @@
+{% include "navbar.html" %}
+<html>
+<head>
+<title>Trending Store</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+</head>
+<body>
+  {% if messages %}
+    <div>
+      {% for message in messages %}
+      <div class="{{message.tags}}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+<div class="cart-container">
+  {% if cart_items %} {% for item in cart_items %}
+  <div class="cart-item">
+    <img src="{{ item.image }}" alt="Image" class="cart-img" />
+    <h3 class="cart-name">{{ item.name }}</h3>
+    <p class="cart-price">₹ {{ item.price }}</p>
+    <form method="POST" action="{% url 'Remove_cart' item.id %}">
+      {% csrf_token %}
+      <button type="submit" class="remove-btn">Remove</button>
+    </form>
+  </div>
+  {%endfor%}
+{%endif%}
+
+</div>
+</body>
+</html>
+{% include "footer.html" %}

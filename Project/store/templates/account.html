@@ -1,0 +1,61 @@
+{% extends 'all.html' %}{% load static %}{% block content %}
+<div class="account-container">
+  <div class="account-card">
+    <h2>User Account Details</h2>
+    <table class="account-table">
+      <tr>
+        <th><strong>Name :</strong></th>
+        <td><p>{{ user.username }}</p></td>
+      </tr>
+      <tr>
+        <th><strong>Email ID :</strong></th>
+        <td><p>{{ user.email }}</p></td>
+      </tr>
+      <tr>
+        <th><strong>Mobile No :</strong></th>
+        <td>
+          <p>
+            {{ user.phone_num }}
+            <label for="toggle-input" class="toggle-link"> [ Changes ]</label>
+          </p>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Hidden checkbox -->
+    <input type="checkbox" id="toggle-input" hidden />
+
+    <!-- Hidden Form -->
+    <div class="input-form-box">
+      <form method="POST" class="input-form">
+        {% csrf_token %}
+        <input type="text" name="mobile" value="{{ user.mobile }}" required />
+        <button type="submit">Update Mobile No</button>
+      </form>
+    </div>
+
+    <form method="POST" action="/logout/" style="margin-top: 20px">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+  </div>
+</div>
+
+<style>
+.input-form-box {
+    display: none;
+    margin-top: 15px;
+}
+#toggle-input:checked ~ .input-form-box {
+    display: block;
+    
+}
+.toggle-link {
+    color: blue;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 8px;
+}
+</style>
+{% endblock %}

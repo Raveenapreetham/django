@@ -1,0 +1,110 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #00b4db, #0083b0);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-form {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 350px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.login-form h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+.login-form label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #444;
+}
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+.login-form button {
+  width: 100%;
+  padding: 10px;
+  background: blue;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.login-form button:hover {
+  background: red;
+}
+.login-form h3 {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 15px;
+}
+.login-form a {
+  color: #0083b0;
+  text-decoration: none;
+}
+.login-form a:hover {
+  text-decoration: underline;
+}
+.success {
+  color: green;
+}
+.error {
+  color: red;
+}
+
+.login-form {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  transition: 0.3s ease;
+}
+
+/* Form heading */
+.login-form h2 {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 26px;
+}
+
+/* Labels */
+.login-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* Input fields */
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s ease;
+  font-size: 16px;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}

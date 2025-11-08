@@ -1,0 +1,143 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.about-section {
+  padding: 50px 0;
+}
+
+.about-section h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 36px;
+  color: #222;
+}
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 50px;
+}
+.about-text {
+  flex: 1;
+  min-width: 300px;
+  font-size: 18px;
+}
+.about-image {
+  flex: 1;
+  min-width: 300px;
+  background-color: beige;
+}
+.about-image:hover {
+  transform: scale(1.05);
+}
+.about-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.mission-vision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+  margin-bottom: 50px;
+  background-color: beige;
+}
+.mission-vision:hover {
+  transform: scale(1.05);
+}
+.mission,
+.vision {
+  flex: 1;
+  min-width: 250px;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.mission h2,
+.vision h2 {
+  margin-bottom: 15px;
+  color: #222;
+}
+.our-story,
+.core-values,
+.why-choose-us,
+.sustainability {
+  margin: 50px 0;
+}
+
+.our-story h2,
+.core-values h2,
+.why-choose-us h2,
+.sustainability h2 {
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.our-story ul,
+.core-values ul,
+.why-choose-us ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.testimonials {
+  margin: 50px 0;
+}
+.testimonial:hover {
+  transform: scale(1.05);
+}
+.testimonials h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.testimonial-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.testimonial {
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  font-style: italic;
+}
+
+.testimonial strong {
+  display: block;
+  margin-top: 10px;
+  text-align: right;
+  font-style: normal;
+  color: #555;
+}
+
+.sustainability p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .about-content,
+  .mission-vision {
+    flex-direction: column;
+  }
+
+  .testimonial-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}

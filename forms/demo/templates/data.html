@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Data</title>
+    </head>
+    <body>
+        <h2> Data from database</h2>
+        {% for data in user_data%}
+        <p>ID : <a href="/update/{{data.id}}/">{{data.id}}</a></p>
+        <p>Name : {{data.name}}</p>
+        <p>Age : {{data.age}}</p>
+        <p>Email : {{data.email}}</p>
+        <form method = "POST" action="/delete/{{data.id}}/" style="display : inline;">
+            {% csrf_token %}
+            <button type = "submit">Delete</button>
+        </form>
+        <hr>
+        {%endfor%}
+        <a href="/add_info/">Add Info</a>
+    </body>
+</html>

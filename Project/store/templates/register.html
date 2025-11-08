@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TrendHeavan</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+  </head>
+  <body>
+    <form method="POST" class="register-form">
+      {% csrf_token %}
+      <h2 style="text-align: center">Register</h2>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="username" required />
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required />
+      <label for="confirm_password">Confirm Password:</label>
+      <input
+        type="password"
+        id="confirm_password"
+        name="confirm_password"
+        required
+      />
+      <label for="phone">Mobile No:</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone_num"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        minlength="10"
+        title="Please enter a valid 10-digit mobile number"
+        required
+      />
+      <center style="padding-bottom: 10px">
+        {% if messages %}
+        <div>
+          {% for message in messages %}
+          <div class="{{message.tags}}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </center>
+      <button type="submit">Register</button>
+      <h3>Already have an account? <a href="/login/"> Login</a></h3>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trending Store</title>
+    <style>
+         head,body{
+            margin : 0;
+            padding :0;
+            font-family: arial;
+        }
+        .nav{
+            width:100;
+            background-color:#5E9400;
+            padding:10px;
+            box-sizing:border-box;
+        }
+        .nav-menu{
+            padding:0;
+            list-style-type:none;
+            display:flex;
+
+        }
+        .nav-menu>li{
+            margin-left:15px;
+            margin-right:15px;
+        }
+        .nav-menu>li>a{
+            color:white;
+            text-decoration:none;
+        }
+        .dropdown{
+            padding:0;
+            list-style-type:none;
+            width:160px;
+            height:auto;
+            background-color:white;
+            box-shadow:-2px 2px 81px -27px rgba(0,0,0,0.3);
+            position: absolute;
+            visibility:hidden;
+        }
+        .dropdown a{
+            color:black;
+            text-decoration:none;
+            display:block;
+            padding:12px;
+        }
+        .dropdown a:hover{
+            color:white;
+            background-color:#5E9400;
+        }
+        .has-sub{
+            position:relative;
+
+
+        }
+        .has-sub:hover>.dropdown{
+            visibility:visible;
+        }
+        .sub-menu{
+            left:160px;
+            top:0px;
+        }
+        .has-sub:after{
+            content:'\25BC';
+            position:absolute;
+            right:10px;
+            top:15px;
+        }
+        .nav-menu>.has-sub>a{
+            padding-right:25px;
+        }
+        .nav-menu>.has-sub:after{
+            top:0px;
+            right:5px;
+        }
+    </style>
+    </head>
+<body>
+    <header>
+        <h1>Trending Store</h1>
+
+
+        <div class ="nav">
+            <ul class= "nav-menu">
+
+                <li><a href="#">Home</a></li>
+                <li class= "has-sub">
+                    <a href="#">Category</a>
+                    <ul class= "dropdown">
+
+                        <li><a href="#">Shirts</a></li>
+                        <li><a href="#">Kurtis</a></li>
+                        <li class= "has-sub">
+                            <a href="#">Toys</a>
+                            <ul class= "dropdown sub-menu">
+                                <li><a href="#">Teddy Bear</a></li>
+                                <li><a href="#">Panda</a></li>
+                                <li><a href="#">Barbie Doll</a></li>
+                            </ul>
+                        </li>
+
+                        <li><a href="#">Saree</a></li>
+                        <li class= "has-sub">
+                            <a href="#">Electronics</a>
+                            <ul class= "dropdown sub-menu">
+                                <li><a href="#">Mobile</a></li>
+                                <li><a href="#">Smart Watch</a></li>
+                                <li><a href="#">Bluetooth</a></li>
+
+
+                            </ul>
+
+
+                        </li>
+                        <li><a href="#">Bags</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">My Orders</a></li>
+                <li><a href="#">Cart</a></li>
+                <li class= "has-sub">
+                    <a href="#">Setting</a>
+                    <ul class= "dropdown">
+                        <li><a href="#">Profile</a></li>
+                        <li><a href="#">Logout</a></li>
+
+
+                    </ul>
+
+                </li>
+
+            </ul>
+        </div>
+    </header>
+</body>
+</html>

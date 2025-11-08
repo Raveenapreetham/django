@@ -1,0 +1,209 @@
+{% extends "all.html" %} {% load static %} {% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4 text-center" style="color: blueviolet; font-weight: bold">
+    🛒 Place Your Order
+  </h2>
+
+  <div class="card shadow-lg p-4">
+    <div class="row">
+      <!-- Product Information -->
+      <div class="col-md-5 text-center">
+        <img
+          src="{{ order.image }}"
+          class="img-fluid rounded mb-3"
+          alt="{{ order.name }}"
+        />
+        <h4 class="product-name">{{ order.name }}</h4>
+
+        <!-- Quantity Input -->
+        <div class="mb-3">
+          <label class="form-label"><strong>Quantity:</strong></label>
+          <input
+            type="number"
+            id="order-quantity"
+            value="{{ order.quantity }}"
+            min="1"
+            max="15"
+            class="form-control"
+          />
+        </div>
+
+        <!-- Price Breakdown Table -->
+        <table class="table price-table">
+          <tr>
+            <td><strong>Base Price:</strong></td>
+            <td>₹<span id="base-price">{{ price }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>GST (20%):</strong></td>
+            <td>₹<span id="gst">{{ order.gst|floatformat:2 }}</span></td>
+          </tr>
+          <tr>
+            <td><strong>Discount (25%):</strong></td>
+            <td class="discount">
+              - ₹<span id="discount">{{ order.discount|floatformat:2 }}</span>
+            </td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Total Amount:</strong></td>
+            <td>
+              <strong
+                >₹<span id="total"
+                  >{{ order.total|floatformat:2 }}</span
+                ></strong
+              >
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Order Form -->
+      <div class="col-md-7">
+        <form method="POST" action="/placeorder/">
+          {% csrf_token %}
+          <!-- Hidden Fields -->
+          <input type="hidden" name="name" value="{{ order.name }}" />
+          <input type="hidden" name="price" value="{{ order.price }}" />
+          <input type="hidden" name="image" value="{{ order.image }}" />
+          <input type="hidden" name="category" value="{{ order.category }}" />
+          <input type="hidden" name="gst" value="{{ order.gst }}" />
+          <input type="hidden" name="discount" value="{{ order.discount }}" />
+          <input type="hidden" name="total" value="{{ order.total }}" />
+          <input
+            type="hidden"
+            name="quantity"
+            id="hidden-quantity"
+            value="{{ order.quantity }}"
+          />
+
+          <!-- Customer Details -->
+          <div class="mb-3">
+            <label class="form-label"
+              >Full Name<span style="color: red"> *</span></label
+            >
+            <input
+              type="text"
+              name="customer_name"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"
+              >Email <span style="color: red"> *</span></label
+            >
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"
+              >Phone <span style="color: red"> *</span></label
+            >
+            <input
+              type="tel"
+              name="phone"
+              class="form-control"
+              placeholder="Enter your phone number"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              minlength="10"
+              title="Please enter a valid 10-digit mobile number"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label"
+              >Address <span style="color: red"> *</span></label
+            >
+            <textarea
+              name="address"
+              class="form-control"
+              rows="3"
+              placeholder="Enter your shipping address e.g. 12/34, Main St, City"
+              title="At least 5 characters. Must contain at least 1 letter (A–Z) and 1 number (0–9)."
+              pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9\s,#./-]{5,}"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="mb-3">
+            <label class="form-label"
+              >Payment Method <span style="color: red"> *</span></label
+            >
+            <select name="payment_method" class="form-control" required>
+              <option value="">-- Select Payment Method --</option>
+              <option value="COD">Cash on Delivery</option>
+              <option value="UPI">UPI (Google Pay / PhonePe / Paytm)</option>
+              <option value="CARD">Credit / Debit Card</option>
+              <option value="NETBANKING">Net Banking</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">
+            Confirm & Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS for dynamic quantity and price calculation -->
+<script>
+  const quantityInput = document.getElementById("order-quantity");
+  const hiddenQuantity = document.getElementById("hidden-quantity");
+
+  const basePrice = parseFloat("{{ order.price }}");
+  const gstRate = 0.2;
+  const discountRate = 0.25;
+  const maxQty = 15;
+
+  function updatePrices() {
+    let qty = parseInt(quantityInput.value);
+
+    if (isNaN(qty) || qty < 1) qty = 1;
+
+    if (qty > maxQty) {
+      alert("Maximum available quantity is 15.");
+      qty = maxQty;
+      quantityInput.value = qty;
+    }
+
+    hiddenQuantity.value = qty;
+
+    const subtotal = basePrice * qty;
+    const gst = subtotal * gstRate;
+    const discount = subtotal * discountRate;
+    const total = subtotal + gst - discount;
+
+    document.getElementById("base-price").textContent = subtotal.toLocaleString(
+      "en-IN",
+      { maximumFractionDigits: 2 }
+    );
+    document.getElementById("gst").textContent = gst.toLocaleString("en-IN", {
+      maximumFractionDigits: 2,
+    });
+    document.getElementById("discount").textContent = discount.toLocaleString(
+      "en-IN",
+      { maximumFractionDigits: 2 }
+    );
+    document.getElementById("total").textContent = total.toLocaleString(
+      "en-IN",
+      { maximumFractionDigits: 2 }
+    );
+  }
+
+  quantityInput.addEventListener("input", updatePrices);
+</script>
+
+{% endblock content %}
